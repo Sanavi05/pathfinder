@@ -1,0 +1,23 @@
+**Vikram Singh**
+Email: vikram.s.data@email.com
+
+**Education**
+B.Tech in Electronics and Communication Engineering
+National Institute of Technology (NIT), Trichy
+CGPA: 8.9/10.0
+Graduation: May 2026
+
+**Experience**
+Data Analyst Intern, FinTech Corp, Mumbai (June 2025 - Aug 2025)
+- Automated data extraction pipelines using Python and Pandas, saving 15 hours of manual work weekly.
+- Built interactive dashboards in Tableau to visualize customer churn trends for the management team.
+
+**Projects**
+Predictive Maintenance for Industrial Motors
+- Applied machine learning algorithms (Random Forest, SVM) to predict motor failure using sensor data, achieving 88% accuracy.
+
+**Skills**
+Python, SQL, Tableau, Scikit-learn, Data Analysis, Machine Learning.
+
+**Statement of Purpose Summary:**
+I come from a humble background and financing a Master's degree abroad is a significant challenge for me, as my total available budget is quite constrained. However, I am deeply fascinated by Data Science and its application in predictive modeling. My goal is to secure a fully-funded MS or M.Tech program, ideally in Germany or a top IIT, where I can pursue advanced coursework in ML and Big Data without incurring crushing debt. I am willing to work extremely hard as a Teaching or Research Assistant to secure funding.

@@ -1,0 +1,24 @@
+**Neha Patel**
+Email: neha.dev@email.com | LinkedIn: linkedin.com/in/neha-patel-sde
+
+**Education**
+B.E. in Information Technology
+Pune Institute of Computer Technology (PICT)
+CGPA: 7.8/10.0
+Graduation: June 2026
+
+**Experience**
+Software Engineering Intern, TechStartup Inc, Bangalore (May 2025 - July 2025)
+- Developed RESTful APIs using Node.js and Express for a high-traffic e-commerce platform.
+- Integrated payment gateways (Stripe, Razorpay) and improved checkout speed by 15%.
+- Contributed to agile sprints and code reviews within a team of 10 developers.
+
+**Projects**
+Full-Stack Task Management App
+- Built a React and Node.js application deployed on AWS. Implemented JWT authentication and real-time updates using WebSockets.
+
+**Skills**
+JavaScript, TypeScript, React, Node.js, Express, MongoDB, Git, AWS.
+
+**Statement of Purpose Summary:**
+I am a builder at heart. Throughout my undergraduate studies, I've focused heavily on practical, production-ready software development rather than theoretical research. My internship experience gave me a taste of the fast-paced startup ecosystem, and I thrive in that environment. While I see the value in higher education, my immediate priority is to solve real-world problems, build scalable systems, and grow into a Senior Full-Stack Engineer role within the industry.

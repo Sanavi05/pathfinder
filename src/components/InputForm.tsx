@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { motion } from "framer-motion";
-import { Loader2, Sparkles } from "lucide-react";
+import { Loader2, Sparkles, FileUp } from "lucide-react";
 
 interface InputFormProps {
   onSubmit: (data: { gpa: string; budget: string; targetField: string; sop: string }) => void;
@@ -14,6 +14,7 @@ interface InputFormProps {
 }
 
 export function InputForm({ onSubmit, isLoading }: InputFormProps) {
+  const [isParsing, setIsParsing] = useState(false);
   const [formData, setFormData] = useState({
     gpa: "",
     budget: "",
@@ -28,6 +29,46 @@ export function InputForm({ onSubmit, isLoading }: InputFormProps) {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.type !== "application/pdf") {
+      alert("Please upload a valid PDF file.");
+      return;
+    }
+
+    setIsParsing(true);
+    try {
+      const data = new FormData();
+      data.append("file", file);
+
+      const response = await fetch("/api/parse-pdf", {
+        method: "POST",
+        body: data,
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to parse PDF");
+      }
+
+      const result = await response.json();
+      if (result.text) {
+        setFormData((prev) => ({
+          ...prev,
+          sop: prev.sop ? prev.sop + "\n\n--- Extracted from PDF ---\n\n" + result.text : result.text,
+        }));
+      }
+    } catch (error) {
+      console.error(error);
+      alert("Failed to parse PDF. Please copy and paste the text manually.");
+    } finally {
+      setIsParsing(false);
+      // Reset input so the same file can be uploaded again if needed
+      e.target.value = '';
+    }
   };
 
   return (
@@ -85,10 +126,29 @@ export function InputForm({ onSubmit, isLoading }: InputFormProps) {
               />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium text-foreground/80">SOP / Resume Dump</label>
+              <div className="flex items-center justify-between">
+                <label className="text-sm font-medium text-foreground/80">SOP / Resume Dump</label>
+                <div>
+                  <input
+                    type="file"
+                    accept="application/pdf"
+                    id="pdf-upload"
+                    className="hidden"
+                    onChange={handleFileUpload}
+                    disabled={isParsing}
+                  />
+                  <label
+                    htmlFor="pdf-upload"
+                    className={`cursor-pointer flex items-center gap-1 text-xs font-medium bg-[#6366F1]/20 text-[#6366F1] px-3 py-1.5 rounded-md hover:bg-[#6366F1]/30 transition-colors ${isParsing ? 'opacity-50 cursor-not-allowed' : ''}`}
+                  >
+                    {isParsing ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileUp className="w-4 h-4" />}
+                    {isParsing ? 'Extracting...' : 'Upload PDF'}
+                  </label>
+                </div>
+              </div>
               <Textarea
                 name="sop"
-                placeholder="Paste your Statement of Purpose or resume contents here..."
+                placeholder="Paste your Statement of Purpose or resume contents here, or upload a PDF above..."
                 value={formData.sop}
                 onChange={handleChange}
                 required

@@ -1,0 +1,24 @@
+**Rahul Sharma**
+Email: rahul.s.research@email.com | GitHub: github.com/rahul-research
+
+**Education**
+B.Tech in Computer Science and Engineering
+Indian Institute of Technology (IIT), Delhi
+CGPA: 9.4/10.0
+Graduation: May 2026
+
+**Research Experience**
+Undergraduate Researcher, AI/ML Lab (Aug 2024 - Present)
+- Developed a novel approach for optimizing transformer models for edge devices.
+- Co-authored a paper accepted at NeurIPS 2025: "Efficient Attention Mechanisms for Low-Power NLP".
+- Implemented PyTorch models reducing inference latency by 35% on mobile hardware.
+
+**Projects**
+Autonomous Drone Navigation System
+- Built a reinforcement learning agent for navigating complex indoor environments using ROS and TensorFlow.
+
+**Skills**
+Python, C++, PyTorch, TensorFlow, CUDA, ROS, Deep Learning.
+
+**Statement of Purpose Summary:**
+I am deeply passionate about advancing the state of Artificial Intelligence, specifically in making large language models more efficient and accessible on edge devices. My goal is to pursue an MS/PhD to further my research under world-class faculty. I have already demonstrated my ability to conduct rigorous academic research through my publication at NeurIPS. I believe a structured master's program will provide the necessary theoretical foundation and computational resources to take my work to the next level.

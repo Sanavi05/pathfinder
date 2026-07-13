@@ -4,7 +4,7 @@ import { AnalysisResult } from "@/types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { motion } from "framer-motion";
-import { Briefcase, GraduationCap, TrendingUp, IndianRupee, Target, Clock } from "lucide-react";
+import { Briefcase, GraduationCap, TrendingUp, IndianRupee, Target, Clock, Building2, Award, ExternalLink } from "lucide-react";
 import { DocumentAudit } from "@/components/DocumentAudit";
 import { SmartTimeline } from "@/components/SmartTimeline";
 
@@ -131,14 +131,22 @@ export function DashboardView({ data }: DashboardViewProps) {
       {/* Tabs Section for Audit and Timeline */}
       <motion.div variants={itemVariants}>
         <Tabs defaultValue="audit" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 bg-white/5 border border-white/10 rounded-lg p-1">
-            <TabsTrigger value="audit" className="data-[state=active]:bg-[#6366F1] data-[state=active]:text-white transition-all rounded-md">
+          <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 bg-white/5 border border-white/10 rounded-lg p-1 h-auto gap-1">
+            <TabsTrigger value="audit" className="data-active:bg-[#6366F1] data-active:text-white transition-all rounded-md py-2">
               <Target className="w-4 h-4 mr-2" />
               Profile Audit
             </TabsTrigger>
-            <TabsTrigger value="timeline" className="data-[state=active]:bg-[#6366F1] data-[state=active]:text-white transition-all rounded-md">
-              <Clock className="w-4 h-4 mr-2" />
+            <TabsTrigger value="timeline" className="data-active:bg-[#6366F1] data-active:text-white transition-all rounded-md py-2">
+              <Clock className="w-4 h-4 mr-2 shrink-0" />
               Action Timeline
+            </TabsTrigger>
+            <TabsTrigger value="universities" className="data-active:bg-[#6366F1] data-active:text-white transition-all rounded-md py-2">
+              <Building2 className="w-4 h-4 mr-2 shrink-0" />
+              Universities
+            </TabsTrigger>
+            <TabsTrigger value="scholarships" className="data-active:bg-[#6366F1] data-active:text-white transition-all rounded-md py-2">
+              <Award className="w-4 h-4 mr-2 shrink-0" />
+              Scholarships
             </TabsTrigger>
           </TabsList>
           
@@ -148,6 +156,42 @@ export function DashboardView({ data }: DashboardViewProps) {
             </TabsContent>
             <TabsContent value="timeline" className="m-0 focus-visible:outline-none focus-visible:ring-0">
               <SmartTimeline timeline={data.timeline} />
+            </TabsContent>
+            <TabsContent value="universities" className="m-0 focus-visible:outline-none focus-visible:ring-0">
+              <div className="grid grid-cols-1 gap-4">
+                {data.universityMatches.map((uni, idx) => (
+                  <Card key={idx} className="bg-white/5 border-white/10 hover:bg-white/10 transition-colors">
+                    <CardContent className="p-5 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
+                      <div>
+                        <h4 className="text-lg font-bold text-white mb-2">{uni.name}</h4>
+                        <p className="text-sm text-foreground/80 leading-relaxed">{uni.matchReason}</p>
+                      </div>
+                      <a href={`https://${uni.link.replace(/^https?:\/\//, '')}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-sm font-medium text-[#6366F1] hover:text-[#818cf8] transition-colors shrink-0 bg-[#6366F1]/10 px-3 py-2 rounded-md">
+                        Visit Site <ExternalLink className="w-4 h-4" />
+                      </a>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </TabsContent>
+            <TabsContent value="scholarships" className="m-0 focus-visible:outline-none focus-visible:ring-0">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {data.scholarships.map((schol, idx) => (
+                  <Card key={idx} className="bg-white/5 border-white/10 hover:bg-[#10B981]/5 transition-colors relative overflow-hidden group">
+                    <div className="absolute top-0 left-0 w-1 h-full bg-[#10B981] opacity-50 group-hover:opacity-100 transition-opacity" />
+                    <CardContent className="p-5">
+                      <div className="flex justify-between items-start mb-3">
+                        <h4 className="text-md font-bold text-white pr-4">{schol.name}</h4>
+                        <Award className="w-5 h-5 text-[#10B981] shrink-0" />
+                      </div>
+                      <div className="text-lg font-semibold text-[#10B981] mb-4">{schol.amount}</div>
+                      <a href={`https://${schol.link.replace(/^https?:\/\//, '')}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-white transition-colors">
+                        Learn More <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
             </TabsContent>
           </div>
         </Tabs>

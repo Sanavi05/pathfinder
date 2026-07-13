@@ -32,4 +32,14 @@ export interface AnalysisResult {
     sopFeedback: string;
   };
   timeline: TimelinePhase[];
+  universityMatches: {
+    name: string;
+    link: string;
+    matchReason: string;
+  }[];
+  scholarships: {
+    name: string;
+    amount: string;
+    link: string;
+  }[];
 }

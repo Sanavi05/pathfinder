@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pathfinder 🚀
+
+Pathfinder is a premium, AI-powered career coach designed specifically for Indian engineering students. Built with Next.js 14 and Groq's high-speed LLaMA models, Pathfinder deeply analyzes a student's profile, resume, budget, and goals to provide a data-grounded trajectory comparison: **Entering the Workforce** vs. **Pursuing a Master's degree**.
+
+![Dashboard Preview](https://via.placeholder.com/1200x600.png?text=Pathfinder+Dashboard)
+
+## Features
+
+- **Brutal & Honest Verdicts**: AI-driven analysis determining whether you should get a job right now or invest in an MS/M.Tech.
+- **Financial Projections**: Compares 3-year cumulative workforce earnings vs. MS degree tuition costs and break-even points, calibrated for the Indian context (INR).
+- **Profile Audits**: Highlights critical blindspots in your resume/SOP and provides tactical, actionable fixes to improve your competitiveness.
+- **University & Scholarship Matching**: Recommends top university programs and scholarships based strictly on your available budget and target field.
+- **Smart Timelines**: Generates a personalized month-by-month action plan (e.g., GRE prep, LOR collection).
+- **PDF Uploads**: Seamlessly upload your Resume or Statement of Purpose (SOP) as a PDF; Pathfinder extracts the text locally before sending it to the AI.
+- **Premium Dark Mode UI**: A stunning, glassmorphism-inspired interface built with Tailwind CSS, `shadcn/ui`, and `framer-motion`.
+
+## Tech Stack
+
+- **Framework**: [Next.js 14](https://nextjs.org/) (App Router)
+- **AI Model**: [Groq](https://groq.com/) (`llama-3.3-70b-versatile`)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Components**: [shadcn/ui](https://ui.shadcn.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **PDF Parsing**: `pdf2json`
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js 18+ 
+- A free [Groq API Key](https://console.groq.com/keys)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Installation
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Sanavi05/pathfinder.git
+   cd pathfinder
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Set up environment variables:
+   Create a `.env.local` file in the root directory and add your Groq API key:
+   ```env
+   GROQ_API_KEY=your_groq_api_key_here
+   ```
 
-## Learn More
+4. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Demo Profiles
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Not sure what to type? You can find sample profiles in the `data/demo-profiles/` directory:
+- `high-gpa-research.txt`: High CGPA, research-oriented, good budget.
+- `average-gpa-startup.txt`: Average CGPA, highly skilled in development, low budget.
+- `low-budget-scholarship.txt`: Good CGPA, extremely low budget, looking for full funding.
 
-## Deploy on Vercel
+You can upload these as PDFs or copy-paste their text directly into the Pathfinder app to see how the AI dynamically adapts!
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+MIT License
